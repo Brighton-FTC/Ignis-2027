@@ -33,34 +33,53 @@ public class GeneralTeleOp extends OpMode {
         bl = hardwareMap.dcMotor.get("bl");
 
         // Reverse one side (typically the left motors) so forward stick drives straight
-        fl.setDirection(DcMotor.Direction.REVERSE);
-        bl.setDirection(DcMotor.Direction.REVERSE);
+
+        br.setDirection(DcMotor.Direction.REVERSE);
+        fr.setDirection(DcMotor.Direction.REVERSE);
 
         // intake = new Intake(hardwareMap, "intake");
     }
 
     @Override
     public void loop() {
+
         double y = -gamepad1.left_stick_y;
         double x = gamepad1.left_stick_x;
         double r = gamepad1.right_stick_x;
 
-        // Normalize wheel powers so combined values stay within [-1.0, 1.0]
-        double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(r), 1);
-        double flPower = (y + x + r) / denominator;
-        double frPower = (y - x - r) / denominator;
-        double blPower = (y - x + r) / denominator;
-        double brPower = (y + x - r) / denominator;
+        // Mecanum drive
+        double flPower = y + x + r;
+        double frPower = y - x - r;
+        double blPower = y - x + r;
+        double brPower = y + x - r;
+
+        // Normalise
+        double max = Math.max(
+                Math.max(Math.abs(flPower), Math.abs(frPower)),
+                Math.max(Math.abs(blPower), Math.abs(brPower))
+        );
+
+        if (max > 1.0) {
+            flPower /= max;
+            frPower /= max;
+            blPower /= max;
+            brPower /= max;
+        }
 
         fl.setPower(flPower);
         fr.setPower(frPower);
         bl.setPower(blPower);
         br.setPower(brPower);
 
-        telemetry.addData("fl power", flPower);
-        telemetry.addData("fr power", frPower);
-        telemetry.addData("bl power", blPower);
-        telemetry.addData("br power", brPower);
+        telemetry.addData("X (Strafe)", x);
+        telemetry.addData("Y (Forward)", y);
+        telemetry.addData("Rotation", r);
+
+        telemetry.addData("FL", flPower);
+        telemetry.addData("FR", frPower);
+        telemetry.addData("BL", blPower);
+        telemetry.addData("BR", brPower);
+
         telemetry.update();
     }
 }
