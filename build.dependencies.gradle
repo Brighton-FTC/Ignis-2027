@@ -1,28 +1,13 @@
 repositories {
     mavenCentral()
-    google()
+    google() // Needed for androidx
 
     maven { url = 'https://maven.brott.dev/' }
-    maven { url= "https://maven.pedropathing.com/" }
-    maven { url 'https://repo.dairy.foundation/releases/' }
-    google() // Needed for androidx
+    maven { url = 'https://maven.pedropathing.com/' }
+    maven { url = 'https://repo.dairy.foundation/releases/' }
 }
 
 dependencies {
-    implementation 'org.firstinspires.ftc:Inspection:10.2.0'
-    implementation 'org.firstinspires.ftc:Blocks:10.2.0'
-    implementation 'org.firstinspires.ftc:RobotCore:10.2.0'
-    implementation 'org.firstinspires.ftc:RobotServer:10.2.0'
-    implementation 'org.firstinspires.ftc:OnBotJava:10.2.0'
-    implementation 'org.firstinspires.ftc:Hardware:10.2.0'
-    implementation 'org.firstinspires.ftc:FtcCommon:10.2.0'
-    implementation 'org.firstinspires.ftc:Vision:10.2.0'
-    implementation 'com.pedropathing:pedro:1.0.9'
-    implementation 'com.pedropathing:revhub:3.0.2'
-    implementation 'com.pedropathing:tuning:1.0.0'
-
-
-    //noinspection GradleDependency
     implementation 'org.firstinspires.ftc:Inspection:12.0.0'
     implementation 'org.firstinspires.ftc:Blocks:12.0.0'
     implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
@@ -33,8 +18,8 @@ dependencies {
     implementation 'org.firstinspires.ftc:Vision:12.0.0'
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
-}
 
+    implementation 'com.pedropathing:pedro:1.0.9'
     implementation 'com.pedropathing:revhub:3.0.2'
     implementation 'com.pedropathing:tuning:1.0.3'
 }

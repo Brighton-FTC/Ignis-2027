@@ -1,20 +1,12 @@
-package org.firstinspires.ftc.teamcode.pedroPathing.TeleOp;
-
-import com.qualcomm.robotcore.hardware.IMU;
-
-import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.pedroPathing.intake.Intake;
+import org.firstinspires.ftc.teamcode.intake.FlowerArm;
+import org.firstinspires.ftc.teamcode.intake.Intake;
 
 @TeleOp(name = "GeneralTeleOp")
 public class GeneralTeleOp extends OpMode {
@@ -23,7 +15,9 @@ public class GeneralTeleOp extends OpMode {
     private DcMotor fl;
     private DcMotor br;
     private DcMotor bl;
-    // private Intake intake; // Commented out for chassis-only testing
+
+    private Servo FlowerArm;
+    private Intake intake; // Commented out for chassis-only testing
 
     @Override
     public void init() {
@@ -31,13 +25,16 @@ public class GeneralTeleOp extends OpMode {
         fl = hardwareMap.dcMotor.get("fl");
         br = hardwareMap.dcMotor.get("br");
         bl = hardwareMap.dcMotor.get("bl");
+        FlowerArm = hardwareMap.servo.get("FlowerArm");
 
         // Reverse one side (typically the left motors) so forward stick drives straight
 
         br.setDirection(DcMotor.Direction.REVERSE);
         fr.setDirection(DcMotor.Direction.REVERSE);
 
-        // intake = new Intake(hardwareMap, "intake");
+        DcMotor intake = new DcMotor(hardwareMap, "intake");
+
+        FlowerArm = new Servo(hardwareMap, "FlowerArm");
     }
 
     @Override
@@ -47,11 +44,22 @@ public class GeneralTeleOp extends OpMode {
         double x = gamepad1.left_stick_x;
         double r = gamepad1.right_stick_x;
 
+        boolean a = gamepad1.a;
+        if (gamepad1.a) {
+            FlowerArm.setPosition(0.8);
+        } else if (gamepad1.b) {
+            FlowerArm.setPosition(0.2);
+        }
+
+
+
         // Mecanum drive
         double flPower = y + x + r;
         double frPower = y - x - r;
         double blPower = y - x + r;
         double brPower = y + x - r;
+        // INTake
+        double intakePower = y + x - r;
 
         // Normalise
         double max = Math.max(
@@ -70,6 +78,9 @@ public class GeneralTeleOp extends OpMode {
         fr.setPower(frPower);
         bl.setPower(blPower);
         br.setPower(brPower);
+        FlowerArm.setPosition(FlowerArmPosition);
+
+
 
         telemetry.addData("X (Strafe)", x);
         telemetry.addData("Y (Forward)", y);
